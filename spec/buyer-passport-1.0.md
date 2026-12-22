@@ -1,6 +1,6 @@
 # Buyer Passport
 
-**AAMP**
+**AAMP 3.0**
 
 **Version 1.0** · *Working draft towards 1.0-RC1*
 
