@@ -1,5 +1,7 @@
 # Buyer Passport
 
+**AAMP**
+
 **Version 1.0** · *Working draft towards 1.0-RC1*
 
 > **Status:** Not released and not yet reviewed by a working group. Any part of

@@ -1,8 +1,12 @@
 # Buyer Passport
 
+**AAMP · Buyer Identity Specification · Working draft towards 1.0-RC1**
+
 **Prove who a buyer is, and which client they can buy for today.**
 
-Buyer Passport is a specification for buying and selling agents. The buyer
+Buyer Passport is part of [AAMP](https://github.com/IABTechLab/AAMP), IAB Tech
+Lab's Agentic Advertising Management Protocols. It is a specification for buying
+and selling agents. The buyer
 signs each request, the client confirms who may buy for it, the IAB Tech Lab
 Agent Registry vouches for both, and the seller decides what to show.
 
