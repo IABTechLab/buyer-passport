@@ -8,7 +8,7 @@
     "jwk": {
       "kty": "OKP",
       "crv": "Ed25519",
-      "x": "wkUgV8dRNxXPQBSYaa3XNjPrzxzHZTbgZpjQ0M4QII8"
+      "x": "U4p6o7tMgiUUcMSWUPgvWNWoT3BvuxIUruPjlGtkk3c"
     }
   },
   "version": "1.0",
@@ -46,5 +46,11 @@
       "end": "2028-01-01T00:00:00Z"
     }
   },
+  "seats": [
+    {
+      "platform": "dsp.example",
+      "seat_id": "1000023"
+    }
+  ],
   "confirmed_on": "2027-01-18"
 }

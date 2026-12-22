@@ -8,7 +8,7 @@
     "jwk": {
       "kty": "OKP",
       "crv": "Ed25519",
-      "x": "wkUgV8dRNxXPQBSYaa3XNjPrzxzHZTbgZpjQ0M4QII8"
+      "x": "U4p6o7tMgiUUcMSWUPgvWNWoT3BvuxIUruPjlGtkk3c"
     }
   },
   "version": "1.0",

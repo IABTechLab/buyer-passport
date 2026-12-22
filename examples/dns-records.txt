@@ -1,0 +1,5 @@
+; Optional key record (section 7.4), for the agent in signed-request.json
+_passport._adscert.agencybravo.example. 3600 IN TXT "v=adcrtp k=ed25519 h=sha256 p=U4p6o7tMgiUUcMSWUPgvWNWoT3BvuxIUruPjlGtkk3c"
+
+; ads.cert authority delegation record (section 7.3): volttrucks.example belongs to Volt Motors
+_adscert.volttrucks.example. 3600 IN TXT "v=adpf a=voltmotors.example"

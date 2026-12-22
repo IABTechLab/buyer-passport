@@ -15,3 +15,5 @@ To settle before 1.0-RC1, unless marked otherwise.
 | 9 | Should a request also be able to use OAuth? | After RC1. The same key could be used to get a token |
 | 10 | Should the passport say whether an agency buys as agent or as principal? | After RC1 |
 | 11 | During an agency handover, what may the old agency still see? | After RC1 |
+| 12 | Does the group that maintains ads.cert agree to the `_passport._adscert` record and its `adcrtp` value (§ 7.4)? | Proposed. Optional for buyers either way |
+| 13 | Should an ads.cert authority delegation record be enough on its own to show that two domains are one company (§ 7.3)? | No. It is evidence the registry weighs |

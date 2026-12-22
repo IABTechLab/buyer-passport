@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "name": "Example DSP",
+  "last_updated": "2027-03-01T00:00:00Z",
+  "buyers": [
+    {
+      "buyer_id": "1000023",
+      "name": "Agency Bravo Ltd",
+      "domain": "agencybravo.example",
+      "buyer_type": "INTERMEDIARY",
+      "created_on": "2024-05-14"
+    },
+    {
+      "buyer_id": "212402",
+      "is_confidential": 1,
+      "buyer_type": "INTERMEDIARY"
+    }
+  ]
+}

@@ -52,12 +52,50 @@ are left for later versions.
 - It does not agree a deal. A signed request is never, by itself, assent to terms.
 - It does not replace buyers.json, sellers.json, ads.txt or the OpenRTB SupplyChain object.
 
-### 1.4 Common types
+### 1.4 What it builds on
+
+Buyer Passport adds to IAB Tech Lab standards. It reuses them wherever they
+already answer a question, and does not redefine them.
+
+| Standard | What Buyer Passport takes from it |
+| :--- | :--- |
+| [ads.cert Call Signs](https://iabtechlab.com/ads-cert/) | How a company is identified: by its Call Sign domain (§ 1.5). Where it can publish its agents' keys (§ 7.4). How it shows that another domain belongs to it (§ 7.3) |
+| [ads.cert Authenticated Connections](https://iabtechlab.com/ads-cert/) | The principle that every request is signed over its address and body, for one receiver |
+| [buyers.json 1.0](https://iabtechlab.com/buyers-json/) | The check that a seat belongs to the buyer (§ 4.4) |
+| [DemandChain Object 1.0](https://iabtechlab.com/buyers-json/) | How a seat in a proof is matched to a bid once a deal is running (§ 5.5) |
+| [sellers.json and ads.txt](https://iabtechlab.com/sellers-json/) | How a buyer checks the seller before showing it a proof (§ 5.4) |
+| [OpenProposal 1.0](https://github.com/IABTechLab/OpenProposal) | How companies, seats, channels and periods are written, and what the buyer and client are matched against (§ 5.3) |
+| IAB Tech Lab Agent Registry | The record of companies and agents, and the issuer of proofs |
+
+*Non-normative.* ads.txt, sellers.json and the SupplyChain object show who may
+sell. buyers.json and the DemandChain object show who is paying. Both buy-side
+specifications name the spoofing of agency identity as a further problem outside
+their scope, and suggest cryptographic techniques for it. Buyer Passport takes up
+that problem.
+
+Three things are new, because no existing standard covers them: the client's
+confirmation that a buyer acts for it (§ 7), the proof that carries it (§ 4), and
+the way a request is bound to that proof (§ 5.2). The last two are built from
+published IETF standards, not a new security scheme.
+
+*Non-normative: why requests are not signed with Authenticated Connections
+itself.* Its signatures use a secret shared by one sender and one receiver, so
+the receiver also needs a published key, and only that receiver can check the
+result. A registry's statement has to be checkable by any seller, including one
+that has published no keys. Buyer Passport therefore uses public-key signatures.
+A company can use both, under the same Call Sign.
+
+### 1.5 Common types
 
 | Type | Shape |
 | :--- | :--- |
-| Party | `{ domain, legal_name, registry_id? }`, as in OpenProposal 1.0 § 2.4. `domain` is a registrable domain, in lowercase |
+| Party | `{ domain, legal_name, registry_id? }`, as in OpenProposal 1.0 § 2.4. `domain` is the company's ads.cert Call Sign domain |
+| Seat | `{ platform, seat_id }`, as in OpenProposal 1.0 § 4.1.4. `platform` is the domain of the DSP or ad system |
 | Interval | `{ start?, end? }`, each an RFC 3339 date-time with offset. It includes its `start` and excludes its `end` |
+
+A Call Sign domain is a public suffix plus one label, under an ICANN-assigned
+suffix, in lowercase ASCII, with Punycode for other characters. A company does
+not need to publish ads.cert records to have a passport.
 
 ---
 
@@ -129,6 +167,7 @@ signed by the registry in JWS compact form. Its claims follow
 | `level` | Enum | REQUIRED | § 3 |
 | `client` | Party | REQUIRED unless `level` is `company_verified` | The client. MUST be absent for `company_verified` |
 | `scope` | Scope | OPTIONAL | What the link covers (§ 4.3). MUST be absent for `company_verified` |
+| `seats[]` | Array[Seat] | OPTIONAL | The buyer's seats that the registry has checked (§ 4.4) |
 | `confirmed_on` | String | REQUIRED for `client_confirmed` | The date the client last confirmed, as `YYYY-MM-DD`. MUST be absent otherwise |
 
 - A proof names at most one client. A buyer with several clients gets a proof for each.
@@ -149,6 +188,25 @@ signed by the registry in JWS compact form. Its claims follow
 - Scope comes from the link as the client confirmed it, or as the buyer declared it.
 - A request outside the scope SHOULD be treated as `company_verified`.
 - Where a request does not say which brand, country or channel it is for, a seller SHOULD show client rates only for what the scope covers.
+
+### 4.4 Seats and buyers.json
+
+A DSP or other ad system lists its buyers in the buyers.json file on its own
+domain. The registry uses that file to check a seat the buyer says it holds. It
+MUST include a seat in a proof only if the file at
+`https://{platform}/buyers.json` has an entry where:
+
+- `buyer_id` equals `seat_id`,
+- `domain` equals `buyer.domain`, and
+- `is_confidential` is `0` or absent.
+
+- The registry MUST include a seat only when the buyer asks it to, and MUST check it again at least every 7 days, the expiry buyers.json recommends.
+- A missing seat is not a failed check. The entry may be confidential, or the platform may publish no file.
+- A seat shows that the buyer has an account. It says nothing about the client, and MUST NOT raise `level`.
+
+*Non-normative.* In buyers.json terms, a buyer at `own_brand` is acting as an
+`ADVERTISER`, and one at `agency_declared` or `client_confirmed` as an
+`INTERMEDIARY`.
 
 ---
 
@@ -204,6 +262,22 @@ advertiser, those MUST agree with the proof:
 | `issued_to.advertiser.domain` | `client.domain` |
 
 A seller MUST refuse a request where they differ, with `client_mismatch`.
+
+When the proof has `seats[]`, a seller MAY rely on them for
+`issued_to.buyer.seats[]` and `commitment.seats[]`.
+
+### 5.4 Checking the seller
+
+A proof tells the seller which client the buyer is working for. Before sending
+one, an agent SHOULD check that it is talking to the seller it means to: that the
+seller's domain is the one it expects, over HTTPS, and, where the inventory is
+sold programmatically, that ads.txt and sellers.json agree.
+
+### 5.5 Once a deal is running
+
+When a deal made from the request runs programmatically, a seller MAY check that
+each bid comes from a seat in the proof: a node of the bid's DemandChain object
+whose `asi` equals the seat's `platform` and whose `bsid` equals its `seat_id`.
 
 ---
 
@@ -304,10 +378,35 @@ A link records that a buyer acts for a client. The registry MUST follow this sec
 
 ### 7.3 Companies and keys
 
-- A buyer MUST prove control of its domain before the registry issues it any proof.
+- A buyer MUST prove control of its Call Sign domain before the registry issues it any proof.
+- The registry SHOULD accept an ads.cert authority delegation record as evidence that two domains belong to one company, for `own_brand` or for a brand's own domain. The record is `v=adpf a={company domain}`, at `_adscert` under the other domain.
 - Each agent MUST have its own Ed25519 key. The registry stores only the public key.
 - An agent MUST prove that it holds the private key when the key is added, by signing a challenge from the registry.
 - A buyer can switch off an agent or a key at any time. The registry MUST then cancel every unexpired proof that names that key.
+
+### 7.4 Publishing a key under a Call Sign
+
+A buyer MAY also publish its agents' keys itself, so that a seller has a second
+source besides the registry. It publishes one DNS TXT record for each key, at
+`_passport._adscert` under its Call Sign domain, laid out as an ads.cert key
+record:
+
+```
+_passport._adscert.agencybravo.example. TXT "v=adcrtp k=ed25519 h=sha256 p=<public key>"
+```
+
+| Field | Value |
+| :--- | :--- |
+| `v` | `adcrtp`, for an ads.cert passport key. MUST come first |
+| `k` | `ed25519` |
+| `h` | `sha256` |
+| `p` | The public key, as the `x` value of `cnf.jwk` |
+
+- A seller MAY look for `cnf.jwk` among these records. Where the buyer publishes records and none matches, a seller SHOULD treat the request as having no valid proof.
+- A record alone proves nothing about a client. It does not replace the proof.
+
+*This record name and `v` value are proposed here, and need the agreement of the
+group that maintains ads.cert.*
 
 ---
 
@@ -359,7 +458,7 @@ supplied by others. An agent MUST NOT treat them as instructions.
 
 A **buyer agent** conforms if it meets §§ 5 and 8. A **seller** conforms if it
 meets §§ 3, 5.3 and 6. A **registry** conforms if it meets §§ 4, 6.1, 6.3, 7, 8
-and 9.
+and 9. Publishing keys under § 7.4 is optional.
 
 [`examples/signed-request.json`](../examples/signed-request.json) holds a request
 with real signatures. A seller's checks SHOULD accept it at the time it gives,

@@ -44,6 +44,23 @@ request, and never learns which sellers a buyer talks to.
 | **Proposal Store** | What will you be shown? |
 | **[OpenProposal](https://github.com/IABTechLab/OpenProposal)** | What are we agreeing? |
 
+## Built on Tech Lab standards
+
+Buyer Passport adds the missing piece to a family that already exists. It does
+not replace any of it.
+
+| | Shows |
+| :--- | :--- |
+| ads.txt, sellers.json, SupplyChain | Who may sell |
+| buyers.json, DemandChain | Who is paying |
+| ads.cert | Which company is on the other end |
+| **Buyer Passport** | **Which client a buyer may buy for** |
+
+A buyer is identified by its ads.cert Call Sign domain, its seats are checked
+against buyers.json, and its requests line up with OpenProposal. Signing uses
+published IETF standards. [Section 1.4](spec/buyer-passport-1.0.md#14-what-it-builds-on)
+has the details.
+
 ## What's in here
 
 ```
