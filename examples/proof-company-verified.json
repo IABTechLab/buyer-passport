@@ -1,0 +1,24 @@
+{
+  "iss": "https://registry.example",
+  "sub": "agencybravo.example",
+  "jti": "2GWeMQO1mbpv5pOQwoWSdw",
+  "iat": 1804237200,
+  "exp": 1804323600,
+  "cnf": {
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "wkUgV8dRNxXPQBSYaa3XNjPrzxzHZTbgZpjQ0M4QII8"
+    }
+  },
+  "version": "1.0",
+  "buyer": {
+    "domain": "agencybravo.example",
+    "legal_name": "Agency Bravo Ltd"
+  },
+  "agent": {
+    "id": "agt_1042",
+    "name": "Bravo Planner"
+  },
+  "level": "company_verified"
+}

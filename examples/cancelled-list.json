@@ -1,0 +1,9 @@
+{
+  "iss": "https://registry.example",
+  "iat": 1804237200,
+  "exp": 1804323600,
+  "cancelled": [
+    "fPY8sYimv7mp3U_Ni_VPjQ",
+    "dKqHEyWWDA-JqpXYiSzbfw"
+  ]
+}

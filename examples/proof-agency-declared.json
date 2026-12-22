@@ -1,0 +1,49 @@
+{
+  "iss": "https://registry.example",
+  "sub": "agencybravo.example",
+  "jti": "mvFsTIUzvO8ClGj8yyZ2Lw",
+  "iat": 1804237200,
+  "exp": 1804323600,
+  "cnf": {
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "wkUgV8dRNxXPQBSYaa3XNjPrzxzHZTbgZpjQ0M4QII8"
+    }
+  },
+  "version": "1.0",
+  "buyer": {
+    "domain": "agencybravo.example",
+    "legal_name": "Agency Bravo Ltd"
+  },
+  "agent": {
+    "id": "agt_1042",
+    "name": "Bravo Planner"
+  },
+  "level": "agency_declared",
+  "client": {
+    "domain": "voltmotors.example",
+    "legal_name": "Volt Motors Inc."
+  },
+  "scope": {
+    "brands": [
+      {
+        "name": "Volt Trucks",
+        "domain": "volttrucks.example"
+      }
+    ],
+    "countries": [
+      "GB",
+      "IE"
+    ],
+    "channels": [
+      "display",
+      "ctv",
+      "ooh"
+    ],
+    "period": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+    }
+  }
+}

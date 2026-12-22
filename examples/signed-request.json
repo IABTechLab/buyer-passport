@@ -1,0 +1,35 @@
+{
+  "description": "A signed request with real signatures. The private keys were made for this example and thrown away. Every company is made up.",
+  "check_at": 1804237830,
+  "registry_keys": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "qNJ27eTC8jrUrnR3bgEApqH3eclzozFIHyDaLiO-mV0",
+        "kid": "Ne9SLPcfiQHQ2EpKlY2xsIRrmgeZkIpYUZOPAKtTju0",
+        "alg": "EdDSA",
+        "use": "sig"
+      }
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "target_uri": "https://store.harborstreet.example/op/v1/requests",
+    "headers": {
+      "Content-Type": "application/json",
+      "Content-Digest": "sha-256=:qUb40FTaxzM7qPs0RzVCMq9RZC2INDTaittnw/PYqfg=:",
+      "Buyer-Passport": "eyJ0eXAiOiJidXllci1wYXNzcG9ydCtqd3QiLCJhbGciOiJFZERTQSIsImtpZCI6Ik5lOVNMUGNmaVFIUTJFcEtsWTJ4c0lScm1nZVprSXBZVVpPUEFLdFRqdTAifQ.eyJpc3MiOiJodHRwczovL3JlZ2lzdHJ5LmV4YW1wbGUiLCJzdWIiOiJhZ2VuY3licmF2by5leGFtcGxlIiwianRpIjoiaUR3VXpDenlFSTJCQUVoNVNuN2wxQSIsImlhdCI6MTgwNDIzNzIwMCwiZXhwIjoxODA0MzIzNjAwLCJjbmYiOnsiandrIjp7Imt0eSI6Ik9LUCIsImNydiI6IkVkMjU1MTkiLCJ4Ijoid2tVZ1Y4ZFJOeFhQUUJTWWFhM1hOalByenh6SFpUYmdacGpRME00UUlJOCJ9fSwidmVyc2lvbiI6IjEuMCIsImJ1eWVyIjp7ImRvbWFpbiI6ImFnZW5jeWJyYXZvLmV4YW1wbGUiLCJsZWdhbF9uYW1lIjoiQWdlbmN5IEJyYXZvIEx0ZCJ9LCJhZ2VudCI6eyJpZCI6ImFndF8xMDQyIiwibmFtZSI6IkJyYXZvIFBsYW5uZXIifSwibGV2ZWwiOiJjbGllbnRfY29uZmlybWVkIiwiY2xpZW50Ijp7ImRvbWFpbiI6InZvbHRtb3RvcnMuZXhhbXBsZSIsImxlZ2FsX25hbWUiOiJWb2x0IE1vdG9ycyBJbmMuIn0sInNjb3BlIjp7ImJyYW5kcyI6W3sibmFtZSI6IlZvbHQgVHJ1Y2tzIiwiZG9tYWluIjoidm9sdHRydWNrcy5leGFtcGxlIn1dLCJjb3VudHJpZXMiOlsiR0IiLCJJRSJdLCJjaGFubmVscyI6WyJkaXNwbGF5IiwiY3R2Iiwib29oIl0sInBlcmlvZCI6eyJzdGFydCI6IjIwMjctMDEtMDFUMDA6MDA6MDBaIiwiZW5kIjoiMjAyOC0wMS0wMVQwMDowMDowMFoifX0sImNvbmZpcm1lZF9vbiI6IjIwMjctMDEtMTgifQ.d9oqbOemplvNPRi27ZiUvbBa4ts6NzrBdk0dh8IjxZSNDU4dAH9byS19sy-91iOdI3yM4PXIOCkZIhbEMJJ5DA",
+      "Signature-Input": "passport=(\"@method\" \"@target-uri\" \"buyer-passport\" \"content-digest\");created=1804237800;expires=1804238100;nonce=\"eDd7UldXtJRCf4kBT5fXmQ\";keyid=\"BH6fFEJhvcZfChMwJoF8U3n27s-d3yZ7xyh-ckw9Ok4\";tag=\"buyer-passport\"",
+      "Signature": "passport=:GhK27Iz7wDnKmbefNFhZyKAaNFyvDYtxyXUPWo2863PuXmsdBux9mUOQF2QHZCPFFbg2c4GBEWKkmLKDu9FcBA==:"
+    },
+    "body": "{\"advertiser\":\"voltmotors.example\",\"message\":\"CTV for Volt Trucks, UK, April\"}"
+  },
+  "signature_base": "\"@method\": POST\n\"@target-uri\": https://store.harborstreet.example/op/v1/requests\n\"buyer-passport\": eyJ0eXAiOiJidXllci1wYXNzcG9ydCtqd3QiLCJhbGciOiJFZERTQSIsImtpZCI6Ik5lOVNMUGNmaVFIUTJFcEtsWTJ4c0lScm1nZVprSXBZVVpPUEFLdFRqdTAifQ.eyJpc3MiOiJodHRwczovL3JlZ2lzdHJ5LmV4YW1wbGUiLCJzdWIiOiJhZ2VuY3licmF2by5leGFtcGxlIiwianRpIjoiaUR3VXpDenlFSTJCQUVoNVNuN2wxQSIsImlhdCI6MTgwNDIzNzIwMCwiZXhwIjoxODA0MzIzNjAwLCJjbmYiOnsiandrIjp7Imt0eSI6Ik9LUCIsImNydiI6IkVkMjU1MTkiLCJ4Ijoid2tVZ1Y4ZFJOeFhQUUJTWWFhM1hOalByenh6SFpUYmdacGpRME00UUlJOCJ9fSwidmVyc2lvbiI6IjEuMCIsImJ1eWVyIjp7ImRvbWFpbiI6ImFnZW5jeWJyYXZvLmV4YW1wbGUiLCJsZWdhbF9uYW1lIjoiQWdlbmN5IEJyYXZvIEx0ZCJ9LCJhZ2VudCI6eyJpZCI6ImFndF8xMDQyIiwibmFtZSI6IkJyYXZvIFBsYW5uZXIifSwibGV2ZWwiOiJjbGllbnRfY29uZmlybWVkIiwiY2xpZW50Ijp7ImRvbWFpbiI6InZvbHRtb3RvcnMuZXhhbXBsZSIsImxlZ2FsX25hbWUiOiJWb2x0IE1vdG9ycyBJbmMuIn0sInNjb3BlIjp7ImJyYW5kcyI6W3sibmFtZSI6IlZvbHQgVHJ1Y2tzIiwiZG9tYWluIjoidm9sdHRydWNrcy5leGFtcGxlIn1dLCJjb3VudHJpZXMiOlsiR0IiLCJJRSJdLCJjaGFubmVscyI6WyJkaXNwbGF5IiwiY3R2Iiwib29oIl0sInBlcmlvZCI6eyJzdGFydCI6IjIwMjctMDEtMDFUMDA6MDA6MDBaIiwiZW5kIjoiMjAyOC0wMS0wMVQwMDowMDowMFoifX0sImNvbmZpcm1lZF9vbiI6IjIwMjctMDEtMTgifQ.d9oqbOemplvNPRi27ZiUvbBa4ts6NzrBdk0dh8IjxZSNDU4dAH9byS19sy-91iOdI3yM4PXIOCkZIhbEMJJ5DA\n\"content-digest\": sha-256=:qUb40FTaxzM7qPs0RzVCMq9RZC2INDTaittnw/PYqfg=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"buyer-passport\" \"content-digest\");created=1804237800;expires=1804238100;nonce=\"eDd7UldXtJRCf4kBT5fXmQ\";keyid=\"BH6fFEJhvcZfChMwJoF8U3n27s-d3yZ7xyh-ckw9Ok4\";tag=\"buyer-passport\"",
+  "expected": {
+    "result": "accepted",
+    "buyer": "agencybravo.example",
+    "client": "voltmotors.example",
+    "level": "client_confirmed"
+  }
+}
