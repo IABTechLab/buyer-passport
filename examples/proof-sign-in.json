@@ -1,0 +1,50 @@
+{
+  "iss": "https://registry.example",
+  "sub": "agencybravo.example",
+  "jti": "Qm3vT8cYw1RkZ5nHs0LxPA",
+  "iat": 1804237200,
+  "exp": 1804323600,
+  "version": "1.0",
+  "buyer": {
+    "domain": "agencybravo.example",
+    "legal_name": "Agency Bravo Ltd"
+  },
+  "level": "client_confirmed",
+  "client": {
+    "domain": "voltmotors.example",
+    "legal_name": "Volt Motors Inc."
+  },
+  "scope": {
+    "brands": [
+      {
+        "name": "Volt Trucks",
+        "domain": "volttrucks.example"
+      }
+    ],
+    "countries": [
+      "GB",
+      "IE"
+    ],
+    "channels": [
+      "display",
+      "ctv",
+      "ooh"
+    ],
+    "period": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+    }
+  },
+  "seats": [
+    {
+      "platform": "dsp.example",
+      "seat_id": "1000023"
+    }
+  ],
+  "confirmed_on": "2027-01-18",
+  "confirmed_by": "email",
+  "aud": "harborstreet.example",
+  "person": {
+    "may_approve": true
+  }
+}

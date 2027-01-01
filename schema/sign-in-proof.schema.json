@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Buyer Passport sign-in proof claims",
+  "description": "The claims of a sign-in proof (Buyer Passport 1.0, section 4.5). The 24-hour limit, sub = buyer.domain and exp <= scope.period.end cannot be expressed here and are checked separately.",
+  "type": "object",
+  "required": [
+    "iss",
+    "sub",
+    "jti",
+    "iat",
+    "exp",
+    "version",
+    "buyer",
+    "level",
+    "aud",
+    "person"
+  ],
+  "properties": {
+    "iss": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sub": {
+      "$ref": "#/$defs/domain"
+    },
+    "jti": {
+      "type": "string",
+      "minLength": 22,
+      "maxLength": 128
+    },
+    "iat": {
+      "type": "integer"
+    },
+    "exp": {
+      "type": "integer"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "buyer": {
+      "$ref": "#/$defs/party"
+    },
+    "level": {
+      "enum": [
+        "company_verified",
+        "agency_declared",
+        "client_confirmed",
+        "own_brand"
+      ]
+    },
+    "client": {
+      "$ref": "#/$defs/party"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "seats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "seat_id"
+        ],
+        "properties": {
+          "platform": {
+            "$ref": "#/$defs/domain"
+          },
+          "seat_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "confirmed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "confirmed_by": {
+      "enum": [
+        "email",
+        "domain"
+      ]
+    },
+    "aud": {
+      "$ref": "#/$defs/domain"
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "may_approve"
+      ],
+      "properties": {
+        "may_approve": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "company_verified"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "client"
+              ]
+            },
+            {
+              "required": [
+                "scope"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "client"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "client_confirmed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "confirmed_on",
+          "confirmed_by"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "confirmed_on"
+              ]
+            },
+            {
+              "required": [
+                "confirmed_by"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "cnf"
+            ]
+          },
+          {
+            "required": [
+              "agent"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "domain": {
+      "type": "string",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9-]{2,63}$",
+      "description": "A registrable domain, in lowercase."
+    },
+    "party": {
+      "type": "object",
+      "required": [
+        "domain",
+        "legal_name"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "legal_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "registry_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "brands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "domain": {
+                "$ref": "#/$defs/domain"
+              }
+            }
+          }
+        },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "display",
+              "video",
+              "ctv",
+              "audio",
+              "native",
+              "ooh",
+              "service",
+              "linear_tv",
+              "print",
+              "cinema",
+              "newsletter",
+              "creator",
+              "experiential"
+            ]
+          }
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  }
+}

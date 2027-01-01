@@ -130,6 +130,12 @@
     "confirmed_on": {
       "type": "string",
       "format": "date"
+    },
+    "confirmed_by": {
+      "enum": [
+        "email",
+        "domain"
+      ]
     }
   },
   "allOf": [
@@ -173,13 +179,23 @@
       },
       "then": {
         "required": [
-          "confirmed_on"
+          "confirmed_on",
+          "confirmed_by"
         ]
       },
       "else": {
         "not": {
-          "required": [
-            "confirmed_on"
+          "anyOf": [
+            {
+              "required": [
+                "confirmed_on"
+              ]
+            },
+            {
+              "required": [
+                "confirmed_by"
+              ]
+            }
           ]
         }
       }
