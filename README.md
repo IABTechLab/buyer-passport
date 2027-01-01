@@ -27,14 +27,15 @@ client it names, so it either shows too much or shows nothing.
 
 ## How it works
 
-1. A buyer, agency or brand, signs up on the registry and proves its domain.
-2. It adds the clients it buys for. Each client is asked to confirm.
-3. The registry gives the buyer's agent a signed proof for one client, good for up to 24 hours.
-4. The agent sends the proof with a request it signs for that one seller.
-5. The seller checks both without calling the registry, then decides what to show.
+1. A buyer, agency or brand, signs up on the registry and proves its domain with a small file or a DNS record.
+2. It adds the clients it buys for. Someone at each client confirms by email. A client can also prove its own domain and name who confirms.
+3. The registry signs a proof that says both, for one client, good for up to 24 hours.
+4. The person or agent asking shows that it belongs to the buyer. A person signs in at the seller with a code sent to their work email. An agent signs each request with its own key.
+5. The seller checks the proof, then decides what to show.
 
 Buyers and sellers connect directly. The registry is not in the middle of the
-request, and never learns which sellers a buyer talks to.
+request, and never sees a price. It does not learn which sellers an agent talks
+to. When a person signs in, it learns which seller asked.
 
 ## Where it fits
 
@@ -65,7 +66,7 @@ has the details.
 
 ```
 spec/      The specification. The single source of truth.
-schema/    JSON Schemas for the proof and the cancelled list.
+schema/    JSON Schemas for the two proofs and the cancelled list.
 examples/  Worked examples, including a signed request to test against.
 docs/      Open questions.
 ```
